@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Diagnosis - KrishiSeva AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>KrishiSeva AI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/disease" class="nav-link active">Disease Diagnosis</a>
+                <a href="/schemes" class="nav-link">Schemes</a>
+                <a href="/weather" class="nav-link">Weather</a>
+                <a href="/crop-planning" class="nav-link">Crop Planning</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section style="padding: 60px 0; background: var(--light-color); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2.5rem; color: var(--dark-color); margin-bottom: 0.75rem;">
+                    <i class="fas fa-microscope" style="color: var(--primary-color);"></i>
+                    Crop Disease Diagnosis
+                </h1>
+                <p style="font-size: 1.1rem; color: var(--text-color);">
+                    AI-powered disease identification with treatment recommendations
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
+                <!-- Input Form -->
+                <div class="card" style="height: fit-content; position: sticky; top: 80px;">
+                    <div class="card-header" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border-radius: 16px 16px 0 0; margin: -2rem -2rem 1.5rem -2rem; padding: 1.5rem 2rem;">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-edit"></i> Enter Crop Details
+                        </h2>
+                    </div>
+
+                    <form id="diseaseForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-leaf"></i> Crop Name *
+                            </label>
+                            <input type="text" id="cropName" class="form-input" 
+                                   placeholder="e.g., Tomato, Rice, Wheat" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-tree"></i> Plant Part Affected *
+                            </label>
+                            <select id="plantPart" class="form-select" required>
+                                <option value="">Select plant part</option>
+                                <option value="Leaf">Leaf</option>
+                                <option value="Stem">Stem</option>
+                                <option value="Root">Root</option>
+                                <option value="Fruit">Fruit</option>
+                                <option value="Flower">Flower</option>
+                                <option value="Whole Plant">Whole Plant</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-notes-medical"></i> Describe Symptoms *
+                            </label>
+                            <textarea id="symptoms" class="form-textarea" 
+                                      placeholder="Describe the symptoms in detail. E.g., Yellow spots with brown borders, wilting leaves, etc."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-search"></i> Diagnose Disease
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <div id="loadingDiv" class="card hidden" style="text-align: center; padding: 3rem;">
+                        <div class="loading" style="margin: 0 auto 1rem;"></div>
+                        <p>Analyzing symptoms with AI...</p>
+                    </div>
+
+                    <div id="resultsDiv" class="hidden">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <i class="fas fa-clipboard-check"></i> Diagnosis Results
+                                </h2>
+                            </div>
+
+                            <div id="diseaseInfo">
+                                <!-- Results will be inserted here -->
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); color: white; border-radius: 16px 16px 0 0; margin: -2rem -2rem 1.5rem -2rem; padding: 1.5rem 2rem;">
+                                <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-robot"></i> AI Expert Explanation
+                                </h2>
+                            </div>
+                            <div id="aiExplanation" style="line-height: 1.9; color: var(--text-color); font-size: 1rem; padding: 0 0.5rem;">
+                                <!-- AI explanation will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="errorDiv" class="hidden">
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="errorMessage"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">Comprehensive Database</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Extensive disease coverage</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">Instant Results</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">AI-powered diagnosis</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--accent-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">Verified Treatments</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Expert recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load saved results on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedResults = sessionStorage.getItem('diseaseResults');
+            if (savedResults) {
+                const data = JSON.parse(savedResults);
+                displayResults(data);
+            }
+        });
+
+        function displayResults(data) {
+            const confidence = (data.confidence * 100).toFixed(1);
+            const confidenceColor = confidence > 70 ? 'var(--success-color)' : 
+                                  confidence > 40 ? 'var(--warning-color)' : 'var(--danger-color)';
+            
+            document.getElementById('diseaseInfo').innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                        <h3 style="font-size: 1.5rem; color: var(--dark-color); margin: 0;">
+                            ${data.disease_name}
+                        </h3>
+                        <span style="background: ${confidenceColor}; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600; white-space: nowrap;">
+                            ${confidence}% Match
+                        </span>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--dark-color); margin-bottom: 0.75rem; font-size: 1.1rem;">
+                        <i class="fas fa-info-circle" style="color: var(--secondary-color);"></i> Crop & Part
+                    </h4>
+                    <p style="margin-bottom: 0.5rem;"><strong>Crop:</strong> ${data.crop}</p>
+                    <p style="margin-bottom: 0;"><strong>Affected Part:</strong> ${data.plant_part}</p>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--dark-color); margin-bottom: 0.75rem; font-size: 1.1rem;">
+                        <i class="fas fa-stethoscope" style="color: var(--danger-color);"></i> Symptoms
+                    </h4>
+                    <p style="line-height: 1.8; margin: 0;">${data.symptoms}</p>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem; background: #d1fae5; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--success-color);">
+                    <h4 style="color: var(--success-color); margin-bottom: 0.75rem; font-size: 1.1rem;">
+                        <i class="fas fa-pills"></i> Treatment
+                    </h4>
+                    <p style="line-height: 1.8; color: var(--dark-color); margin: 0;">${data.treatment}</p>
+                </div>
+                
+                <div style="background: #fef3c7; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--warning-color);">
+                    <h4 style="color: var(--warning-color); margin-bottom: 0.75rem; font-size: 1.1rem;">
+                        <i class="fas fa-shield-alt"></i> Prevention
+                    </h4>
+                    <p style="line-height: 1.8; color: var(--dark-color); margin: 0;">${data.prevention}</p>
+                </div>
+            `;
+            
+            document.getElementById('aiExplanation').innerHTML = `
+                <div style="white-space: pre-wrap; line-height: 1.9; color: var(--text-color); font-size: 1rem;">${data.ai_explanation}</div>
+            `;
+            
+            document.getElementById('resultsDiv').classList.remove('hidden');
+        }
+
+        document.getElementById('diseaseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const crop = document.getElementById('cropName').value;
+            const plantPart = document.getElementById('plantPart').value;
+            const symptoms = document.getElementById('symptoms').value;
+            
+            // Show loading
+            document.getElementById('loadingDiv').classList.remove('hidden');
+            document.getElementById('resultsDiv').classList.add('hidden');
+            document.getElementById('errorDiv').classList.add('hidden');
+            
+            try {
+                const response = await fetch('/api/disease/diagnose', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        crop: crop,
+                        plant_part: plantPart,
+                        symptoms: symptoms
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Save results to session storage
+                    sessionStorage.setItem('diseaseResults', JSON.stringify(data));
+                    
+                    // Display results
+                    displayResults(data);
+                } else {
+                    throw new Error(data.error || 'Diagnosis failed');
+                }
+            } catch (error) {
+                document.getElementById('errorMessage').textContent = error.message;
+                document.getElementById('errorDiv').classList.remove('hidden');
+            } finally {
+                document.getElementById('loadingDiv').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

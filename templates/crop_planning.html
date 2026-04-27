@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Planning - KrishiSeva AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>KrishiSeva AI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/disease" class="nav-link">Disease Diagnosis</a>
+                <a href="/schemes" class="nav-link">Schemes</a>
+                <a href="/weather" class="nav-link">Weather</a>
+                <a href="/crop-planning" class="nav-link active">Crop Planning</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section style="padding: 60px 0; background: var(--light-color); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2.5rem; color: var(--dark-color); margin-bottom: 0.75rem;">
+                    <i class="fas fa-tractor" style="color: var(--success-color);"></i>
+                    Smart Crop Planning
+                </h1>
+                <p style="font-size: 1.1rem; color: var(--text-color);">
+                    AI-powered crop recommendations based on your location, season, and resources
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
+                <!-- Input Form -->
+                <div class="card" style="height: fit-content; position: sticky; top: 80px;">
+                    <div class="card-header" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border-radius: 16px 16px 0 0; margin: -2rem -2rem 1.5rem -2rem; padding: 1.5rem 2rem;">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-edit"></i> Enter Farm Details
+                        </h2>
+                    </div>
+
+                    <form id="cropPlanningForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> District *
+                            </label>
+                            <input type="text" id="district" class="form-input" 
+                                   placeholder="e.g., Pune, Nashik, Solapur, Nagpur" required>
+                            <small style="color: var(--text-color); display: block; margin-top: 0.5rem;">
+                                💡 Enter your district name
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar-alt"></i> Season *
+                            </label>
+                            <select id="season" class="form-select" required>
+                                <option value="">Select season...</option>
+                                <option value="Monsoon">Monsoon (खरीप)</option>
+                                <option value="Winter">Winter (रब्बी)</option>
+                                <option value="Summer">Summer (उन्हाळी)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-ruler-combined"></i> Land Size (Acres)
+                            </label>
+                            <input type="number" id="landAcres" class="form-input" 
+                                   placeholder="e.g., 2.5" step="0.1" min="0">
+                            <small style="color: var(--text-color); display: block; margin-top: 0.5rem;">
+                                💡 Optional: Enter your land size for better recommendations
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-tint"></i> Water Resources
+                            </label>
+                            <select id="waterResources" class="form-select">
+                                <option value="">Any</option>
+                                <option value="High Water">High Water (उच्च पाणी)</option>
+                                <option value="Medium Water">Medium Water (मध्यम पाणी)</option>
+                                <option value="Low Water">Low Water (कमी पाणी)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-search"></i> Get Crop Recommendations
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <div id="loadingDiv" class="card hidden" style="text-align: center; padding: 3rem;">
+                        <div class="loading" style="margin: 0 auto 1rem;"></div>
+                        <p>Finding best crops for you...</p>
+                    </div>
+
+                    <div id="resultsDiv" class="hidden">
+                        <!-- AI Recommendation -->
+                        <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); color: white; margin-bottom: 1.5rem; padding: 2rem; box-shadow: var(--shadow-lg);">
+                            <h3 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-robot"></i> AI Expert Recommendation
+                            </h3>
+                            <div id="aiRecommendation" style="line-height: 1.9; font-size: 1.05rem; background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 8px; border-left: 4px solid white;">
+                                <!-- AI recommendation will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- Crop Recommendations -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <i class="fas fa-leaf"></i> Recommended Crops
+                                </h2>
+                            </div>
+                            <div id="cropRecommendations">
+                                <!-- Crop recommendations will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="errorDiv" class="hidden">
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="errorMessage"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--success-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">District-wise Data</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Localized recommendations</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">Season-based Planning</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Right crop, right time</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--accent-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">AI-Powered Insights</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Smart recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load saved results on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedResults = sessionStorage.getItem('cropPlanningResults');
+            if (savedResults) {
+                const data = JSON.parse(savedResults);
+                displayResults(data);
+            }
+        });
+
+        function displayResults(data) {
+            // Display AI recommendation
+            const aiRecommendation = document.getElementById('aiRecommendation');
+            if (data.ai_recommendation) {
+                aiRecommendation.innerHTML = data.ai_recommendation.replace(/\n/g, '<br>');
+            } else {
+                aiRecommendation.textContent = 'AI recommendation not available';
+            }
+
+            // Display crop recommendations
+            let html = '';
+            
+            if (data.recommendations.length === 0) {
+                html = '<p style="text-align: center; color: var(--text-color); padding: 2rem;">No recommendations found for your criteria. Try different filters.</p>';
+            } else {
+                data.recommendations.forEach((crop, index) => {
+                    html += `
+                        <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color); ${index === data.recommendations.length - 1 ? 'border-bottom: none;' : ''}">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                                <h3 style="font-size: 1.3rem; color: var(--success-color); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-seedling"></i> ${crop.recommended_crop}
+                                </h3>
+                                <span style="background: var(--success-color); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; white-space: nowrap;">
+                                    ${crop.duration_days}
+                                </span>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <strong style="color: var(--secondary-color);">📍 Location:</strong>
+                                    <p style="margin: 0.25rem 0 0 0;">${crop.district}, ${crop.taluka}</p>
+                                </div>
+                                <div>
+                                    <strong style="color: var(--secondary-color);">🌦️ Season:</strong>
+                                    <p style="margin: 0.25rem 0 0 0;">${crop.season}</p>
+                                </div>
+                                <div>
+                                    <strong style="color: var(--secondary-color);">🚜 Land:</strong>
+                                    <p style="margin: 0.25rem 0 0 0;">${crop.land_acres} acres</p>
+                                </div>
+                                <div>
+                                    <strong style="color: var(--secondary-color);">💧 Water:</strong>
+                                    <p style="margin: 0.25rem 0 0 0;">${crop.resources}</p>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #d1fae5; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--success-color);">
+                                <strong style="color: var(--success-color);"><i class="fas fa-lightbulb"></i> Why This Crop:</strong>
+                                <p style="color: var(--dark-color); margin: 0.5rem 0 0 0; line-height: 1.7;">${crop.reason}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            document.getElementById('cropRecommendations').innerHTML = html;
+            document.getElementById('resultsDiv').classList.remove('hidden');
+        }
+
+        document.getElementById('cropPlanningForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const district = document.getElementById('district').value;
+            const season = document.getElementById('season').value;
+            const landAcres = document.getElementById('landAcres').value || 0;
+            const waterResources = document.getElementById('waterResources').value;
+            
+            // Show loading
+            document.getElementById('loadingDiv').classList.remove('hidden');
+            document.getElementById('resultsDiv').classList.add('hidden');
+            document.getElementById('errorDiv').classList.add('hidden');
+            
+            try {
+                const response = await fetch('/api/crop-planning/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        district: district,
+                        season: season,
+                        land_acres: parseFloat(landAcres),
+                        water_resources: waterResources
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Log for debugging
+                    console.log('Crop Planning Response:', data);
+                    console.log('AI Recommendation:', data.ai_recommendation);
+                    
+                    // Save results to session storage
+                    sessionStorage.setItem('cropPlanningResults', JSON.stringify(data));
+                    
+                    // Display results
+                    displayResults(data);
+                } else {
+                    throw new Error(data.error || 'Failed to get recommendations');
+                }
+            } catch (error) {
+                document.getElementById('errorMessage').textContent = error.message;
+                document.getElementById('errorDiv').classList.remove('hidden');
+            } finally {
+                document.getElementById('loadingDiv').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

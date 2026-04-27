@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiSeva AI - Smart Farming Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>KrishiSeva AI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/disease" class="nav-link">Disease Diagnosis</a>
+                <a href="/schemes" class="nav-link">Schemes</a>
+                <a href="/weather" class="nav-link">Weather</a>
+                <a href="/crop-planning" class="nav-link">Crop Planning</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Smart Farming</span> with AI
+                </h1>
+                <p class="hero-subtitle">
+                    Empowering farmers with AI-powered disease diagnosis, government schemes, and weather advisories
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+                <!-- Disease Diagnosis -->
+                <div class="feature-card">
+                    <div class="feature-icon disease">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Disease Diagnosis</h3>
+                    <p>AI-powered crop disease identification with treatment recommendations</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Comprehensive disease database</li>
+                        <li><i class="fas fa-check"></i> Instant diagnosis</li>
+                        <li><i class="fas fa-check"></i> Treatment & prevention</li>
+                        <li><i class="fas fa-check"></i> AI explanations</li>
+                    </ul>
+                    <a href="/disease" class="feature-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Government Schemes -->
+                <div class="feature-card">
+                    <div class="feature-icon schemes">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Government Schemes</h3>
+                    <p>Complete information on Central & State agricultural schemes</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Central & State schemes</li>
+                        <li><i class="fas fa-check"></i> District-wise information</li>
+                        <li><i class="fas fa-check"></i> MSP rates</li>
+                        <li><i class="fas fa-check"></i> Application guidance</li>
+                    </ul>
+                    <a href="/schemes" class="feature-btn">Explore Schemes <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Weather Advisory -->
+                <div class="feature-card">
+                    <div class="feature-icon weather">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>Weather Advisory</h3>
+                    <p>Real-time weather and AI-powered farming recommendations</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Multi-day forecast</li>
+                        <li><i class="fas fa-check"></i> Farming advisories</li>
+                        <li><i class="fas fa-check"></i> Crop-specific advice</li>
+                        <li><i class="fas fa-check"></i> All districts covered</li>
+                    </ul>
+                    <a href="/weather" class="feature-btn">Check Weather <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Crop Planning -->
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Crop Planning</h3>
+                    <p>Smart crop recommendations based on location, season, and resources</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> District-wise data</li>
+                        <li><i class="fas fa-check"></i> Season-based planning</li>
+                        <li><i class="fas fa-check"></i> Water resource matching</li>
+                        <li><i class="fas fa-check"></i> AI-powered insights</li>
+                    </ul>
+                    <a href="/crop-planning" class="feature-btn">Plan Crops <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Service</h3>
+                    <p>Select from disease diagnosis, schemes, or weather advisory</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Provide Information</h3>
+                    <p>Enter your crop details, location, or query</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get AI Insights</h3>
+                    <p>Receive instant AI-powered recommendations</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Take Action</h3>
+                    <p>Implement the advice for better farming outcomes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Farming?</h2>
+            <p>Join thousands of farmers using AI for smarter agriculture</p>
+            <div class="cta-buttons">
+                <a href="/disease" class="btn btn-primary btn-large">
+                    <i class="fas fa-rocket"></i> Get Started Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-seedling"></i> KrishiSeva AI</h3>
+                    <p>Empowering farmers with AI technology for better agriculture</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/disease">Disease Diagnosis</a></li>
+                        <li><a href="/schemes">Government Schemes</a></li>
+                        <li><a href="/weather">Weather Advisory</a></li>
+                        <li><a href="/crop-planning">Crop Planning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <ul>
+                        <li>Powered by Llama3 AI</li>
+                        <li>OpenWeatherMap API</li>
+                        <li>Machine Learning</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 KrishiSeva AI. Jai Jawan, Jai Kisan! 🌱</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Advisory - KrishiSeva AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>KrishiSeva AI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/disease" class="nav-link">Disease Diagnosis</a>
+                <a href="/schemes" class="nav-link">Schemes</a>
+                <a href="/weather" class="nav-link active">Weather</a>
+                <a href="/crop-planning" class="nav-link">Crop Planning</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section style="padding: 60px 0; background: var(--light-color); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2.5rem; color: var(--dark-color); margin-bottom: 0.75rem;">
+                    <i class="fas fa-cloud-sun" style="color: var(--accent-color);"></i>
+                    Weather & Agricultural Advisory
+                </h1>
+                <p style="font-size: 1.1rem; color: var(--text-color);">
+                    Real-time weather and AI-powered farming recommendations
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
+                <!-- Input Form -->
+                <div class="card" style="height: fit-content; position: sticky; top: 80px;">
+                    <div class="card-header" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); color: white; border-radius: 16px 16px 0 0; margin: -2rem -2rem 1.5rem -2rem; padding: 1.5rem 2rem;">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-map-marker-alt"></i> Enter Location
+                        </h2>
+                    </div>
+
+                    <form id="weatherForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-location-dot"></i> City or District *
+                            </label>
+                            <input type="text" id="location" class="form-input" 
+                                   placeholder="e.g., Pune, Nashik, Mumbai, Nagpur" required>
+                            <small style="color: var(--text-color); display: block; margin-top: 0.5rem;">
+                                💡 Enter any city or district in Maharashtra
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-search"></i> Get Weather & Advisory
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Current Weather -->
+                <div>
+                    <div id="weatherLoading" class="card hidden" style="text-align: center; padding: 3rem;">
+                        <div class="loading" style="margin: 0 auto 1rem;"></div>
+                        <p>Fetching weather data...</p>
+                    </div>
+
+                    <div id="weatherResults" class="hidden">
+                        <div class="card" id="currentWeather">
+                            <!-- Current weather will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div id="weatherError" class="hidden">
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="weatherErrorMessage"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast & Advisory -->
+            <div id="forecastSection" class="hidden" style="margin-top: 2rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- 5-Day Forecast -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-calendar-alt"></i> 5-Day Forecast
+                            </h2>
+                        </div>
+                        <div id="forecastData">
+                            <!-- Forecast will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- AI Advisory -->
+                    <div class="card">
+                        <div class="card-header" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); color: white; border-radius: 16px 16px 0 0; margin: -2rem -2rem 1.5rem -2rem; padding: 1.5rem 2rem;">
+                            <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-robot"></i> AI Farming Advisory
+                            </h2>
+                        </div>
+                        <div id="aiAdvisory" style="line-height: 1.9; color: var(--text-color); font-size: 1rem; padding: 0 0.5rem;">
+                            <!-- AI advisory will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--accent-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">Real-time Data</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Live weather updates</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-calendar-week"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">Multi-day Forecast</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Plan ahead effectively</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-md); text-align: center;">
+                    <div style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark-color);">AI Recommendations</h3>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Smart farming advice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentWeatherData = null;
+
+        // Load saved results on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedWeather = sessionStorage.getItem('weatherResults');
+            if (savedWeather) {
+                const data = JSON.parse(savedWeather);
+                displayWeatherResults(data);
+            }
+        });
+
+        async function displayWeatherResults(data) {
+            currentWeatherData = data.weather;
+            
+            // Display current weather
+            const weatherIcon = getWeatherIcon(data.weather.description);
+            document.getElementById('currentWeather').innerHTML = `
+                <div style="text-align: center; padding: 1rem;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">${data.weather.location}</h3>
+                    <div style="font-size: 4rem; margin: 1rem 0;">${weatherIcon}</div>
+                    <div style="font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">
+                        ${Math.round(data.weather.temperature)}°C
+                    </div>
+                    <p style="font-size: 1.2rem; color: var(--text-color); text-transform: capitalize; margin-bottom: 2rem;">
+                        ${data.weather.description}
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left;">
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                            <div style="color: var(--text-color); font-size: 0.9rem;">Feels Like</div>
+                            <div style="font-size: 1.3rem; font-weight: 600;">${Math.round(data.weather.feels_like)}°C</div>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                            <div style="color: var(--text-color); font-size: 0.9rem;">Humidity</div>
+                            <div style="font-size: 1.3rem; font-weight: 600;">${data.weather.humidity}%</div>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                            <div style="color: var(--text-color); font-size: 0.9rem;">Wind Speed</div>
+                            <div style="font-size: 1.3rem; font-weight: 600;">${data.weather.wind_speed} m/s</div>
+                        </div>
+                        <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                            <div style="color: var(--text-color); font-size: 0.9rem;">Clouds</div>
+                            <div style="font-size: 1.3rem; font-weight: 600;">${data.weather.clouds}%</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('weatherResults').classList.remove('hidden');
+            
+            // Display forecast
+            if (data.forecast) {
+                let forecastHtml = '';
+                data.forecast.forEach(day => {
+                    const date = new Date(day.date);
+                    const dayName = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                    
+                    forecastHtml += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color);">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600;">${dayName}</div>
+                                <div style="font-size: 0.9rem; color: var(--text-color); text-transform: capitalize;">${day.condition}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.2rem; font-weight: 600;">
+                                    ${Math.round(day.temp_max)}° / ${Math.round(day.temp_min)}°
+                                </div>
+                                <div style="font-size: 0.9rem; color: var(--secondary-color);">
+                                    <i class="fas fa-tint"></i> ${Math.round(day.rain_probability)}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('forecastData').innerHTML = forecastHtml;
+            }
+            
+            // Display advisory
+            if (data.advisory) {
+                document.getElementById('aiAdvisory').innerHTML = `
+                    <div style="line-height: 1.9; white-space: pre-wrap; color: var(--text-color); font-size: 1rem;">${data.advisory}</div>
+                `;
+            }
+            
+            document.getElementById('forecastSection').classList.remove('hidden');
+        }
+
+        document.getElementById('weatherForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const location = document.getElementById('location').value;
+            
+            document.getElementById('weatherLoading').classList.remove('hidden');
+            document.getElementById('weatherResults').classList.add('hidden');
+            document.getElementById('weatherError').classList.add('hidden');
+            document.getElementById('forecastSection').classList.add('hidden');
+            
+            try {
+                // Get current weather
+                const weatherResponse = await fetch('/api/weather/current', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ location: location })
+                });
+                
+                const weatherData = await weatherResponse.json();
+                
+                if (weatherResponse.ok) {
+                    const allData = { weather: weatherData };
+                    currentWeatherData = weatherData;
+                    
+                    // Display current weather
+                    const weatherIcon = getWeatherIcon(weatherData.description);
+                    document.getElementById('currentWeather').innerHTML = `
+                        <div style="text-align: center; padding: 1rem;">
+                            <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">${weatherData.location}</h3>
+                            <div style="font-size: 4rem; margin: 1rem 0;">${weatherIcon}</div>
+                            <div style="font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">
+                                ${Math.round(weatherData.temperature)}°C
+                            </div>
+                            <p style="font-size: 1.2rem; color: var(--text-color); text-transform: capitalize; margin-bottom: 2rem;">
+                                ${weatherData.description}
+                            </p>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left;">
+                                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                                    <div style="color: var(--text-color); font-size: 0.9rem;">Feels Like</div>
+                                    <div style="font-size: 1.3rem; font-weight: 600;">${Math.round(weatherData.feels_like)}°C</div>
+                                </div>
+                                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                                    <div style="color: var(--text-color); font-size: 0.9rem;">Humidity</div>
+                                    <div style="font-size: 1.3rem; font-weight: 600;">${weatherData.humidity}%</div>
+                                </div>
+                                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                                    <div style="color: var(--text-color); font-size: 0.9rem;">Wind Speed</div>
+                                    <div style="font-size: 1.3rem; font-weight: 600;">${weatherData.wind_speed} m/s</div>
+                                </div>
+                                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                                    <div style="color: var(--text-color); font-size: 0.9rem;">Clouds</div>
+                                    <div style="font-size: 1.3rem; font-weight: 600;">${weatherData.clouds}%</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('weatherResults').classList.remove('hidden');
+                    
+                    // Get forecast
+                    const forecastResponse = await fetch('/api/weather/forecast', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ location: location })
+                    });
+                    
+                    const forecastData = await forecastResponse.json();
+                    
+                    if (forecastResponse.ok) {
+                        allData.forecast = forecastData.forecast;
+                        
+                        let forecastHtml = '';
+                        forecastData.forecast.forEach(day => {
+                            const date = new Date(day.date);
+                            const dayName = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                            
+                            forecastHtml += `
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color);">
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600;">${dayName}</div>
+                                        <div style="font-size: 0.9rem; color: var(--text-color); text-transform: capitalize;">${day.condition}</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 1.2rem; font-weight: 600;">
+                                            ${Math.round(day.temp_max)}° / ${Math.round(day.temp_min)}°
+                                        </div>
+                                        <div style="font-size: 0.9rem; color: var(--secondary-color);">
+                                            <i class="fas fa-tint"></i> ${Math.round(day.rain_probability)}%
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        document.getElementById('forecastData').innerHTML = forecastHtml;
+                    }
+                    
+                    // Get AI advisory
+                    const advisoryResponse = await fetch('/api/weather/advisory', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            location: location,
+                            weather_data: weatherData
+                        })
+                    });
+                    
+                    const advisoryData = await advisoryResponse.json();
+                    
+                    if (advisoryResponse.ok) {
+                        allData.advisory = advisoryData.advisory;
+                        
+                        document.getElementById('aiAdvisory').innerHTML = `
+                            <div style="line-height: 1.9; white-space: pre-wrap; color: var(--text-color); font-size: 1rem;">${advisoryData.advisory}</div>
+                        `;
+                    }
+                    
+                    // Save all results to session storage
+                    sessionStorage.setItem('weatherResults', JSON.stringify(allData));
+                    
+                    document.getElementById('forecastSection').classList.remove('hidden');
+                    
+                } else {
+                    throw new Error(weatherData.error || 'Failed to fetch weather');
+                }
+            } catch (error) {
+                document.getElementById('weatherErrorMessage').textContent = error.message;
+                document.getElementById('weatherError').classList.remove('hidden');
+            } finally {
+                document.getElementById('weatherLoading').classList.add('hidden');
+            }
+        });
+
+        function getWeatherIcon(description) {
+            description = description.toLowerCase();
+            if (description.includes('clear')) return '☀️';
+            if (description.includes('cloud')) return '☁️';
+            if (description.includes('rain')) return '🌧️';
+            if (description.includes('thunder')) return '⛈️';
+            if (description.includes('snow')) return '❄️';
+            if (description.includes('mist') || description.includes('fog')) return '🌫️';
+            return '🌤️';
+        }
+    </script>
+</body>
+</html>

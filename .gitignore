@@ -1,0 +1,55 @@
+# ======================================================
+# KrishiSeva AI - .gitignore
+# ======================================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ---- Virtual Environment ----
+venv/
+env/
+.env/
+.venv/
+
+# ---- Environment Variables / Secrets ----
+.env
+.env.local
+.env.production
+secrets.py
+
+# ---- Databases / Data Files ----
+# Do NOT upload your Excel datasets to GitHub
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite3
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# ---- Node / npm ----
+node_modules/
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- OS Files ----
+.DS_Store
+desktop.ini

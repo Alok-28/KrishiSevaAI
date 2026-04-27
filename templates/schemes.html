@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes - KrishiSeva AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>KrishiSeva AI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/disease" class="nav-link">Disease Diagnosis</a>
+                <a href="/schemes" class="nav-link active">Schemes</a>
+                <a href="/weather" class="nav-link">Weather</a>
+                <a href="/crop-planning" class="nav-link">Crop Planning</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section style="padding: 60px 0; background: var(--light-color); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2.5rem; color: var(--dark-color); margin-bottom: 0.75rem;">
+                    <i class="fas fa-file-invoice-dollar" style="color: var(--secondary-color);"></i>
+                    Government Schemes & Benefits
+                </h1>
+                <p style="font-size: 1.1rem; color: var(--text-color);">
+                    Find schemes, subsidies, MSP rates, and support programs
+                </p>
+            </div>
+
+            <!-- Tabs -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="showTab('search')" id="searchTab">
+                    <i class="fas fa-search"></i> Search Schemes
+                </button>
+                <button class="btn btn-secondary" onclick="showTab('district')" id="districtTab">
+                    <i class="fas fa-map-marker-alt"></i> By District
+                </button>
+                <button class="btn btn-secondary" onclick="showTab('msp')" id="mspTab">
+                    <i class="fas fa-rupee-sign"></i> MSP Rates
+                </button>
+            </div>
+
+            <!-- Search Tab -->
+            <div id="searchContent" class="tab-content">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                    <!-- Search Form -->
+                    <div class="card" style="height: fit-content; position: sticky; top: 80px;">
+                        <div class="card-header" style="background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); color: white; border-radius: 16px 16px 0 0; margin: -2rem -2rem 1.5rem -2rem; padding: 1.5rem 2rem;">
+                            <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-search"></i> Search for Schemes
+                            </h2>
+                        </div>
+
+                        <form id="schemeSearchForm">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-question-circle"></i> What are you looking for? *
+                                </label>
+                                <textarea id="schemeQuery" class="form-textarea" 
+                                          placeholder="E.g., income support schemes, crop insurance, irrigation subsidy, pension for farmers"
+                                          required></textarea>
+                                <small style="color: var(--text-color); display: block; margin-top: 0.5rem;">
+                                    💡 Try: "income support", "crop insurance", "irrigation subsidy"
+                                </small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-search"></i> Search Schemes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Results -->
+                    <div>
+                        <div id="schemeLoading" class="card hidden" style="text-align: center; padding: 3rem;">
+                            <div class="loading" style="margin: 0 auto 1rem;"></div>
+                            <p>Searching schemes...</p>
+                        </div>
+
+                        <div id="schemeResults" class="hidden">
+                            <!-- Results will be inserted here -->
+                        </div>
+
+                        <div id="schemeError" class="hidden">
+                            <div class="alert alert-error">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span id="schemeErrorMessage"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- District Tab -->
+            <div id="districtContent" class="tab-content hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-map-marker-alt"></i> District-wise Schemes
+                        </h2>
+                    </div>
+
+                    <form id="districtForm">
+                        <div class="form-group">
+                            <label class="form-label">Select Your District *</label>
+                            <select id="districtSelect" class="form-select" required>
+                                <option value="">Choose district...</option>
+                                <option value="Ahmednagar">Ahmednagar</option>
+                                <option value="Akola">Akola</option>
+                                <option value="Amravati">Amravati</option>
+                                <option value="Aurangabad">Aurangabad</option>
+                                <option value="Beed">Beed</option>
+                                <option value="Bhandara">Bhandara</option>
+                                <option value="Buldhana">Buldhana</option>
+                                <option value="Chandrapur">Chandrapur</option>
+                                <option value="Dhule">Dhule</option>
+                                <option value="Gadchiroli">Gadchiroli</option>
+                                <option value="Gondia">Gondia</option>
+                                <option value="Hingoli">Hingoli</option>
+                                <option value="Jalgaon">Jalgaon</option>
+                                <option value="Jalna">Jalna</option>
+                                <option value="Kolhapur">Kolhapur</option>
+                                <option value="Latur">Latur</option>
+                                <option value="Mumbai City">Mumbai City</option>
+                                <option value="Mumbai Suburban">Mumbai Suburban</option>
+                                <option value="Nagpur">Nagpur</option>
+                                <option value="Nanded">Nanded</option>
+                                <option value="Nandurbar">Nandurbar</option>
+                                <option value="Nashik">Nashik</option>
+                                <option value="Osmanabad">Osmanabad</option>
+                                <option value="Palghar">Palghar</option>
+                                <option value="Parbhani">Parbhani</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Raigad">Raigad</option>
+                                <option value="Ratnagiri">Ratnagiri</option>
+                                <option value="Sangli">Sangli</option>
+                                <option value="Satara">Satara</option>
+                                <option value="Sindhudurg">Sindhudurg</option>
+                                <option value="Solapur">Solapur</option>
+                                <option value="Thane">Thane</option>
+                                <option value="Wardha">Wardha</option>
+                                <option value="Washim">Washim</option>
+                                <option value="Yavatmal">Yavatmal</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-search"></i> Get District Schemes
+                        </button>
+                    </form>
+
+                    <div id="districtResults" class="hidden" style="margin-top: 2rem;">
+                        <!-- District results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- MSP Tab -->
+            <div id="mspContent" class="tab-content hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-rupee-sign"></i> Minimum Support Price (MSP) Rates
+                        </h2>
+                    </div>
+
+                    <button onclick="loadMSP()" class="btn btn-primary" style="width: 100%; margin-bottom: 2rem;">
+                        <i class="fas fa-download"></i> Load MSP Rates
+                    </button>
+
+                    <div id="mspLoading" class="hidden" style="text-align: center; padding: 2rem;">
+                        <div class="loading" style="margin: 0 auto 1rem;"></div>
+                        <p>Loading MSP rates...</p>
+                    </div>
+
+                    <div id="mspResults" class="hidden">
+                        <!-- MSP results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load saved results on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedSchemes = sessionStorage.getItem('schemeResults');
+            if (savedSchemes) {
+                const data = JSON.parse(savedSchemes);
+                displaySchemeResults(data);
+            }
+        });
+
+        function displaySchemeResults(data) {
+            let html = '';
+            
+            // AI Recommendation
+            if (data.ai_recommendation) {
+                html += `
+                    <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); color: white; margin-bottom: 1.5rem; padding: 2rem;">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-robot"></i> AI Recommendation
+                        </h3>
+                        <p style="line-height: 1.9; font-size: 1rem; white-space: pre-wrap;">${data.ai_recommendation}</p>
+                    </div>
+                `;
+            }
+            
+            // Schemes
+            data.results.forEach((scheme, index) => {
+                const confidence = (scheme.confidence * 100).toFixed(1);
+                html += `
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                            <h3 style="color: var(--dark-color); flex: 1; margin: 0;">${scheme.scheme_name}</h3>
+                            <span style="background: var(--success-color); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; white-space: nowrap;">
+                                ${confidence}% Match
+                            </span>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <strong style="color: var(--secondary-color);">Government Level:</strong>
+                                <p style="margin: 0.25rem 0 0 0;">${scheme.govt_level}</p>
+                            </div>
+                            <div>
+                                <strong style="color: var(--secondary-color);">Scheme Type:</strong>
+                                <p style="margin: 0.25rem 0 0 0;">${scheme.scheme_type}</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <strong style="color: var(--secondary-color);"><i class="fas fa-bullseye"></i> Purpose:</strong>
+                            <p style="margin: 0.5rem 0 0 0; line-height: 1.7;">${scheme.purpose}</p>
+                        </div>
+                        
+                        <div style="background: #d1fae5; padding: 1.25rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--success-color);">
+                            <strong style="color: var(--success-color);"><i class="fas fa-gift"></i> Benefits:</strong>
+                            <p style="color: var(--dark-color); margin: 0.5rem 0 0 0; line-height: 1.7;">${scheme.benefits}</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <strong style="color: var(--secondary-color);"><i class="fas fa-check-circle"></i> Eligibility:</strong>
+                            <p style="margin: 0.5rem 0 0 0; line-height: 1.7;">${scheme.eligibility}</p>
+                        </div>
+                        
+                        <div style="background: #fef3c7; padding: 1.25rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--warning-color);">
+                            <strong style="color: var(--warning-color);"><i class="fas fa-clipboard-list"></i> How to Apply:</strong>
+                            <p style="color: var(--dark-color); margin: 0.5rem 0 0 0; line-height: 1.7;">${scheme.how_to_apply}</p>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                            <span style="color: var(--text-color);">
+                                <i class="fas fa-circle" style="color: ${scheme.status === 'Active' ? 'var(--success-color)' : 'var(--danger-color)'}; font-size: 0.6rem;"></i>
+                                ${scheme.status}
+                            </span>
+                            <a href="${scheme.official_link}" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-external-link-alt"></i> Official Portal
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('schemeResults').innerHTML = html;
+            document.getElementById('schemeResults').classList.remove('hidden');
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Content').classList.remove('hidden');
+            document.getElementById(tabName + 'Tab').classList.remove('btn-secondary');
+            document.getElementById(tabName + 'Tab').classList.add('btn-primary');
+        }
+
+        // Search schemes
+        document.getElementById('schemeSearchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const query = document.getElementById('schemeQuery').value;
+            
+            document.getElementById('schemeLoading').classList.remove('hidden');
+            document.getElementById('schemeResults').classList.add('hidden');
+            document.getElementById('schemeError').classList.add('hidden');
+            
+            try {
+                const response = await fetch('/api/schemes/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        query: query, 
+                        top_k: 5
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Save results to session storage
+                    sessionStorage.setItem('schemeResults', JSON.stringify(data));
+                    
+                    // Display results
+                    displaySchemeResults(data);
+                } else {
+                    throw new Error(data.error || 'Search failed');
+                }
+            } catch (error) {
+                document.getElementById('schemeErrorMessage').textContent = error.message;
+                document.getElementById('schemeError').classList.remove('hidden');
+            } finally {
+                document.getElementById('schemeLoading').classList.add('hidden');
+            }
+        });
+
+        // District schemes
+        document.getElementById('districtForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const district = document.getElementById('districtSelect').value;
+            
+            try {
+                const response = await fetch(`/api/schemes/district/${district}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let html = `<h3 style="margin-bottom: 1.5rem;">Found ${data.count} schemes in ${district}</h3>`;
+                    
+                    data.schemes.forEach(scheme => {
+                        html += `
+                            <div class="card" style="margin-bottom: 1rem;">
+                                <h4 style="color: var(--dark-color); margin-bottom: 0.5rem;">${scheme.scheme_name}</h4>
+                                <p style="color: var(--text-color); margin-bottom: 0.5rem;"><strong>Type:</strong> ${scheme.scheme_type}</p>
+                                <p style="color: var(--text-color); margin-bottom: 0.5rem;"><strong>Benefits:</strong> ${scheme.benefits}</p>
+                                <p style="color: var(--text-color); margin-bottom: 0.5rem;"><strong>Contact:</strong> ${scheme.contact}</p>
+                            </div>
+                        `;
+                    });
+                    
+                    document.getElementById('districtResults').innerHTML = html;
+                    document.getElementById('districtResults').classList.remove('hidden');
+                } else {
+                    alert(data.error || 'Failed to load district schemes');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+
+        // Load MSP
+        async function loadMSP() {
+            document.getElementById('mspLoading').classList.remove('hidden');
+            document.getElementById('mspResults').classList.add('hidden');
+            
+            try {
+                const response = await fetch('/api/schemes/msp');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    let html = '<div style="overflow-x: auto;"><table style="width: 100%; border-collapse: collapse;">';
+                    html += `
+                        <thead>
+                            <tr style="background: var(--primary-color); color: white;">
+                                <th style="padding: 1rem; text-align: left;">Crop Name</th>
+                                <th style="padding: 1rem; text-align: left;">Season</th>
+                                <th style="padding: 1rem; text-align: left;">Category</th>
+                                <th style="padding: 1rem; text-align: right;">MSP Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                    `;
+                    
+                    data.msp_rates.forEach((rate, index) => {
+                        html += `
+                            <tr style="background: ${index % 2 === 0 ? 'white' : 'var(--light-color)'}; border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 1rem;">${rate.crop_name}</td>
+                                <td style="padding: 1rem;">${rate.season}</td>
+                                <td style="padding: 1rem;">${rate.category}</td>
+                                <td style="padding: 1rem; text-align: right; font-weight: 600; color: var(--success-color);">
+                                    ${rate.msp_value} ${rate.unit}
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table></div>';
+                    
+                    document.getElementById('mspResults').innerHTML = html;
+                    document.getElementById('mspResults').classList.remove('hidden');
+                } else {
+                    alert(data.error || 'Failed to load MSP rates');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                document.getElementById('mspLoading').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
